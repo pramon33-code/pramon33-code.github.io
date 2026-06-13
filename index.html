@@ -1,0 +1,468 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>PyLearn | เรียนรู้การเขียนโปรแกรมคอมพิวเตอร์เบื้องต้น</title>
+    <!-- Google Fonts: Outfit for headers, Inter for content -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet">
+    <!-- FontAwesome for Premium Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- Main Style Sheet -->
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+    <div class="app-container">
+        <!-- Sidebar Navigation -->
+        <aside class="sidebar" id="sidebar">
+            <div class="sidebar-brand">
+                <i class="fa-solid fa-terminal brand-icon"></i>
+                <span class="brand-text">PyLearn</span>
+            </div>
+            
+            <!-- Overall Progress Widget -->
+            <div class="progress-widget">
+                <div class="progress-info">
+                    <span class="progress-label">ความคืบหน้าโดยรวม</span>
+                    <span class="progress-pct" id="global-progress-percent">0%</span>
+                </div>
+                <div class="progress-bar-bg">
+                    <div class="progress-bar-fill" id="global-progress-fill" style="width: 0%;"></div>
+                </div>
+                <div class="badge-status">
+                    <i class="fa-solid fa-graduation-cap"></i> <span id="rank-title">Novice Coder</span>
+                </div>
+            </div>
+
+            <!-- Sidebar Nav Links -->
+            <nav class="sidebar-nav">
+                <ul>
+                    <li class="nav-item active" data-target="dashboard">
+                        <i class="fa-solid fa-chart-pie"></i>
+                        <span>แดชบอร์ด</span>
+                    </li>
+                    
+                    <li class="nav-section-title">บทเรียน & แบบทดสอบ</li>
+                    
+                    <!-- Module 1 -->
+                    <li class="nav-module">
+                        <div class="module-header" data-module="m1">
+                            <i class="fa-solid fa-cubes"></i>
+                            <span>1. พื้นฐาน & โครงสร้างควบคุม</span>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                        <ul class="module-lessons" id="m1-lessons">
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m1" data-lesson="intro">
+                                <i class="fa-regular fa-circle-play"></i> <span>ตัวแปร & ชนิดข้อมูล</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m1" data-lesson="operators">
+                                <i class="fa-regular fa-circle-play"></i> <span>ตัวดำเนินการ</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m1" data-lesson="conditionals">
+                                <i class="fa-regular fa-circle-play"></i> <span>คำสั่งเงื่อนไข (if-else)</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m1" data-lesson="loops">
+                                <i class="fa-regular fa-circle-play"></i> <span>คำสั่งวนซ้ำ (for/while)</span>
+                            </li>
+                            <li class="nav-item quiz-item" data-target="quiz" data-module="m1">
+                                <i class="fa-solid fa-circle-question text-warning"></i> <span>แบบทดสอบบทที่ 1</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Module 2 -->
+                    <li class="nav-module">
+                        <div class="module-header" data-module="m2">
+                            <i class="fa-solid fa-database"></i>
+                            <span>2. โครงสร้างข้อมูล (Data Struct.)</span>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                        <ul class="module-lessons" id="m2-lessons">
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m2" data-lesson="lists">
+                                <i class="fa-regular fa-circle-play"></i> <span>List (รายการ)</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m2" data-lesson="tuples">
+                                <i class="fa-regular fa-circle-play"></i> <span>Tuple (ค่าคงที่รายการ)</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m2" data-lesson="dicts">
+                                <i class="fa-regular fa-circle-play"></i> <span>Dictionary (คู่ Key-Value)</span>
+                            </li>
+                            <li class="nav-item quiz-item" data-target="quiz" data-module="m2">
+                                <i class="fa-solid fa-circle-question text-warning"></i> <span>แบบทดสอบบทที่ 2</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Module 3 -->
+                    <li class="nav-module">
+                        <div class="module-header" data-module="m3">
+                            <i class="fa-solid fa-gears"></i>
+                            <span>3. ฟังก์ชัน (Functions)</span>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                        <ul class="module-lessons" id="m3-lessons">
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m3" data-lesson="def">
+                                <i class="fa-regular fa-circle-play"></i> <span>การสร้างฟังก์ชัน (def)</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m3" data-lesson="args">
+                                <i class="fa-regular fa-circle-play"></i> <span>พารามิเตอร์ & อาร์กิวเมนต์</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m3" data-lesson="return">
+                                <i class="fa-regular fa-circle-play"></i> <span>การคืนค่า (Return Values)</span>
+                            </li>
+                            <li class="nav-item quiz-item" data-target="quiz" data-module="m3">
+                                <i class="fa-solid fa-circle-question text-warning"></i> <span>แบบทดสอบบทที่ 3</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <!-- Module 4 -->
+                    <li class="nav-module">
+                        <div class="module-header" data-module="m4">
+                            <i class="fa-solid fa-folder-open"></i>
+                            <span>4. การจัดการไฟล์ & ขั้นสูง</span>
+                            <i class="fa-solid fa-chevron-down arrow-icon"></i>
+                        </div>
+                        <ul class="module-lessons" id="m4-lessons">
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m4" data-lesson="files">
+                                <i class="fa-regular fa-circle-play"></i> <span>การเปิด อ่าน เขียนไฟล์</span>
+                            </li>
+                            <li class="nav-item lesson-item" data-target="lesson" data-module="m4" data-lesson="errors">
+                                <i class="fa-regular fa-circle-play"></i> <span>Try-Except จัดการข้อผิดพลาด</span>
+                            </li>
+                            <li class="nav-item quiz-item" data-target="quiz" data-module="m4">
+                                <i class="fa-solid fa-circle-question text-warning"></i> <span>แบบทดสอบบทที่ 4</span>
+                            </li>
+                        </ul>
+                    </li>
+
+                    <li class="nav-section-title">เครื่องมือ & รางวัล</li>
+
+                    <li class="nav-item" data-target="playground">
+                        <i class="fa-solid fa-code"></i>
+                        <span>Python Playground</span>
+                    </li>
+
+                    <li class="nav-item locked" data-target="certificate" id="cert-nav-item">
+                        <i class="fa-solid fa-award"></i>
+                        <span>เกียรติบัตรเรียนจบ</span>
+                        <i class="fa-solid fa-lock lock-icon"></i>
+                    </li>
+                </ul>
+            </nav>
+        </aside>
+
+        <!-- Main Body Wrapper -->
+        <div class="main-wrapper">
+            <!-- Header Bar -->
+            <header class="app-header">
+                <button class="mobile-toggle" id="mobile-toggle-btn">
+                    <i class="fa-solid fa-bars"></i>
+                </button>
+                <div class="header-breadcrumbs">
+                    <span id="breadcrumb-module">แดชบอร์ด</span>
+                    <i class="fa-solid fa-chevron-right separator" id="breadcrumb-sep"></i>
+                    <span id="breadcrumb-lesson" class="active-crumb">หน้าหลักการเรียนรู้</span>
+                </div>
+                <div class="user-profile">
+                    <span class="user-status-dot"></span>
+                    <span class="student-label">CS Student Year 1</span>
+                </div>
+            </header>
+
+            <!-- Dynamic Content Area -->
+            <main class="content-container">
+                <!-- Section 1: Dashboard -->
+                <section id="section-dashboard" class="content-section active">
+                    <div class="welcome-banner">
+                        <div class="banner-text">
+                            <h1>ยินดีต้อนรับสู่รายวิชาการเขียนโปรแกรมคอมพิวเตอร์เบื้องต้น!</h1>
+                            <p>บทเรียนแบบโต้ตอบ (Interactive) ที่ออกแบบเป็นพิเศษสำหรับนิสิต/นักศึกษาชั้นปีที่ 1 เพื่อสร้างพื้นฐานวิทยาการคอมพิวเตอร์ที่มั่นคง ผ่านทฤษฎี ตัวอย่างโค้ด และแบบทดสอบตามมาตรฐาน Bloom's Taxonomy</p>
+                        </div>
+                        <div class="banner-badge">
+                            <i class="fa-solid fa-cubes-stacked"></i>
+                        </div>
+                    </div>
+
+                    <h2 class="section-title">โครงสร้างการเรียนรู้ของท่าน</h2>
+                    <div class="dashboard-grid">
+                        <!-- Module Card 1 -->
+                        <div class="module-card" data-module="m1">
+                            <div class="module-card-icon"><i class="fa-solid fa-cubes"></i></div>
+                            <h3>บทที่ 1: พื้นฐานและโครงสร้างควบคุม</h3>
+                            <p>เรียนรู้เรื่องตัวแปร ชนิดข้อมูล ตัวดำเนินการทางคณิตศาสตร์-ตรรกศาสตร์ และการควบคุมทิศทางด้วยเงื่อนไข (if-else) และการทำซ้ำ (loops)</p>
+                            <div class="module-progress">
+                                <div class="prog-text">ความคืบหน้า: <span id="m1-progress-pct">0%</span></div>
+                                <div class="prog-bar-bg"><div class="prog-bar-fill" id="m1-progress-fill" style="width: 0%;"></div></div>
+                            </div>
+                            <button class="btn btn-outline start-module-btn" data-module="m1">เข้าสู่บทเรียน</button>
+                        </div>
+
+                        <!-- Module Card 2 -->
+                        <div class="module-card" data-module="m2">
+                            <div class="module-card-icon"><i class="fa-solid fa-database"></i></div>
+                            <h3>บทที่ 2: โครงสร้างข้อมูล</h3>
+                            <p>เจาะลึกโครงสร้างข้อมูลพื้นฐานใน Python เช่น List ที่แก้ไขได้, Tuple ที่เป็นค่าคงที่ และ Dictionary ที่เก็บข้อมูลแบบ Key-Value</p>
+                            <div class="module-progress">
+                                <div class="prog-text">ความคืบหน้า: <span id="m2-progress-pct">0%</span></div>
+                                <div class="prog-bar-bg"><div class="prog-bar-fill" id="m2-progress-fill" style="width: 0%;"></div></div>
+                            </div>
+                            <button class="btn btn-outline start-module-btn" data-module="m2">เข้าสู่บทเรียน</button>
+                        </div>
+
+                        <!-- Module Card 3 -->
+                        <div class="module-card" data-module="m3">
+                            <div class="module-card-icon"><i class="fa-solid fa-gears"></i></div>
+                            <h3>บทที่ 3: การใช้งานฟังก์ชัน</h3>
+                            <p>เข้าใจการเขียนโค้ดที่เป็นระบบผ่านฟังก์ชัน (def) การรับอาร์กิวเมนต์ การส่งกลับค่า (return) และขอบเขตของตัวแปร (Scope)</p>
+                            <div class="module-progress">
+                                <div class="prog-text">ความคืบหน้า: <span id="m3-progress-pct">0%</span></div>
+                                <div class="prog-bar-bg"><div class="prog-bar-fill" id="m3-progress-fill" style="width: 0%;"></div></div>
+                            </div>
+                            <button class="btn btn-outline start-module-btn" data-module="m3">เข้าสู่บทเรียน</button>
+                        </div>
+
+                        <!-- Module Card 4 -->
+                        <div class="module-card" data-module="m4">
+                            <div class="module-card-icon"><i class="fa-solid fa-folder-open"></i></div>
+                            <h3>บทที่ 4: การจัดการไฟล์ & ขั้นสูง</h3>
+                            <p>เรียนรู้วิธีการทำงานกับไฟล์ภายนอก การอ่าน-เขียนข้อมูล และการจัดการข้อผิดพลาด (Exception Handling) ด้วย Try-Except เพื่อโปรแกรมที่เสถียร</p>
+                            <div class="module-progress">
+                                <div class="prog-text">ความคืบหน้า: <span id="m4-progress-pct">0%</span></div>
+                                <div class="prog-bar-bg"><div class="prog-bar-fill" id="m4-progress-fill" style="width: 0%;"></div></div>
+                            </div>
+                            <button class="btn btn-outline start-module-btn" data-module="m4">เข้าสู่บทเรียน</button>
+                        </div>
+                    </div>
+
+                    <!-- Highlight Features -->
+                    <div class="dashboard-highlight-row">
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-microchip highlight-icon"></i>
+                            <div>
+                                <h4>Python Playground ในตัว</h4>
+                                <p>ไม่จำเป็นต้องติดตั้งโปรแกรมลงในเครื่อง! พิมพ์ตัวอย่างโค้ดและจำลองการทำงานของคอมไพเลอร์ Python ได้ทันที</p>
+                            </div>
+                        </div>
+                        <div class="highlight-card">
+                            <i class="fa-solid fa-brain highlight-icon text-success"></i>
+                            <div>
+                                <h4>วัดผลประเมินตาม Bloom's Taxonomy</h4>
+                                <p>ทดสอบความเข้าใจตั้งแต่ระดับจำ, เข้าใจ, ประยุกต์ใช้, วิเคราะห์, ประเมินค่า จนถึงการเขียนและต่อโค้ดแบบแก้ปัญหา (Creating)</p>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 2: Lesson Viewer -->
+                <section id="section-lesson" class="content-section">
+                    <div class="lesson-layout">
+                        <!-- Lesson Main Content (Scrollable) -->
+                        <div class="lesson-content-wrapper" id="lesson-html-container">
+                            <!-- Dynamic Content Rendered Here -->
+                        </div>
+
+                        <!-- Bottom Navigation for Lesson -->
+                        <div class="lesson-navigation">
+                            <button class="btn btn-secondary" id="btn-prev-lesson">
+                                <i class="fa-solid fa-arrow-left"></i> ย้อนกลับ
+                            </button>
+                            <button class="btn btn-primary" id="btn-next-lesson">
+                                ถัดไป <i class="fa-solid fa-arrow-right"></i>
+                            </button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 3: Quiz Arena -->
+                <section id="section-quiz" class="content-section">
+                    <div class="quiz-container">
+                        <!-- Quiz Header -->
+                        <div class="quiz-header-card">
+                            <div class="quiz-header-info">
+                                <h2 id="quiz-title">แบบทดสอบประเมินผล: บทเรียน</h2>
+                                <p id="quiz-description">วัดความรู้ผ่านเกณฑ์ Bloom's Taxonomy (ต้องการคะแนน 80% ขึ้นไปในการผ่านบทเรียน)</p>
+                            </div>
+                            <div class="quiz-status-badge" id="quiz-score-badge">
+                                สถานะ: ยังไม่ทำ
+                            </div>
+                        </div>
+
+                        <!-- Quiz Question Container -->
+                        <div class="quiz-questions-list" id="quiz-questions-container">
+                            <!-- Dynamic Questions Rendered here -->
+                        </div>
+
+                        <!-- Submit Buttons -->
+                        <div class="quiz-actions">
+                            <button class="btn btn-secondary" id="btn-reset-quiz">ทำใหม่</button>
+                            <button class="btn btn-primary" id="btn-submit-quiz">ตรวจคำตอบ</button>
+                        </div>
+
+                        <!-- Quiz Results Overlay / Modal -->
+                        <div class="quiz-result-card hidden" id="quiz-result-box">
+                            <div class="quiz-result-icon" id="quiz-result-icon"><i class="fa-solid fa-square-check"></i></div>
+                            <h3 id="quiz-result-title">ยินดีด้วย! คุณผ่านแบบทดสอบ</h3>
+                            <p id="quiz-result-score-text">คุณทำคะแนนได้ 5 / 6 คะแนน (83%)</p>
+                            <p class="quiz-result-detail" id="quiz-result-detail-text">บทเรียนนี้ถูกบันทึกความคืบหน้าเรียบร้อยแล้ว คุณสามารถศึกษาบทเรียนถัดไปได้ทันที</p>
+                            <button class="btn btn-primary" id="btn-result-action">บทเรียนถัดไป</button>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 4: Playground -->
+                <section id="section-playground" class="content-section">
+                    <div class="playground-layout">
+                        <!-- Editor Side -->
+                        <div class="editor-pane">
+                            <div class="pane-header">
+                                <div class="pane-title"><i class="fa-solid fa-edit"></i> Python Editor</div>
+                                <div class="editor-actions">
+                                    <button class="btn btn-small btn-secondary" id="btn-clear-editor"><i class="fa-solid fa-eraser"></i> ล้างโค้ด</button>
+                                    <button class="btn btn-small btn-secondary" id="btn-reset-editor"><i class="fa-solid fa-undo"></i> รีเซ็ตตัวอย่าง</button>
+                                    <button class="btn btn-small btn-primary" id="btn-run-code"><i class="fa-solid fa-play"></i> รันโปรแกรม (Run)</button>
+                                </div>
+                            </div>
+                            <!-- Editor Input Container -->
+                            <div class="editor-input-area">
+                                <div class="line-numbers" id="editor-line-numbers">
+                                    <span>1</span>
+                                </div>
+                                <textarea id="code-editor-textarea" spellcheck="false" placeholder="# พิมพ์โค้ด Python ของคุณที่นี่...
+print('สวัสดีปี 1! ยินดีต้อนรับสู่การเขียนโค้ด')
+x = 10
+y = 20
+print('ผลรวม x + y =', x + y)"></textarea>
+                            </div>
+                        </div>
+
+                        <!-- Terminal & Visualizer Side -->
+                        <div class="terminal-pane">
+                            <div class="pane-header">
+                                <div class="pane-title"><i class="fa-solid fa-terminal"></i> Console Output</div>
+                            </div>
+                            <div class="terminal-output" id="terminal-stdout">
+                                PyLearn Python Simulator v1.0.0 Ready.
+                            </div>
+                            
+                            <!-- Variable Monitor (Extremely useful visualization tool!) -->
+                            <div class="variables-monitor">
+                                <div class="monitor-header">
+                                    <i class="fa-solid fa-eye"></i> ตัวตรวจสอบตัวแปร (Variable Inspector)
+                                </div>
+                                <table class="variables-table">
+                                    <thead>
+                                        <tr>
+                                            <th>ชื่อตัวแปร</th>
+                                            <th>ประเภทข้อมูล</th>
+                                            <th>ค่าที่เก็บไว้</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody id="variables-monitor-body">
+                                        <tr>
+                                            <td colspan="3" class="no-vars">ไม่มีตัวแปรที่ใช้งานในปัจจุบัน</td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+
+                <!-- Section 5: Certificate Locker -->
+                <section id="section-certificate" class="content-section">
+                    <!-- Locked Certificate State -->
+                    <div class="cert-locked-state text-center" id="cert-locked-view">
+                        <i class="fa-solid fa-lock cert-lock-huge"></i>
+                        <h2>ยังไม่ปลดล็อกเกียรติบัตร</h2>
+                        <p>คุณต้องเรียนบทเรียนทั้งหมดให้ครบ 100% และผ่านแบบทดสอบประจำบทเรียนทุกบท เพื่อปลดล็อกเกียรติบัตรฉบับนี้</p>
+                        <div class="cert-unlock-progress">
+                            <span class="unlock-pct-label">ความสำเร็จในปัจจุบัน: <strong id="cert-progress-text">0%</strong></span>
+                            <div class="prog-bar-bg"><div class="prog-bar-fill" id="cert-progress-fill" style="width: 0%;"></div></div>
+                        </div>
+                        <button class="btn btn-primary" id="btn-back-to-learning">กลับไปเรียนต่อ</button>
+                    </div>
+
+                    <!-- Unlocked Certificate State -->
+                    <div class="cert-unlocked-state hidden" id="cert-unlocked-view">
+                        <div class="cert-actions-top">
+                            <div class="name-input-group">
+                                <label for="cert-student-name">พิมพ์ชื่อของคุณเพื่อพิมพ์เกียรติบัตร (ภาษาไทย หรือ English):</label>
+                                <input type="text" id="cert-student-name" placeholder="ชื่อ - นามสกุล ของคุณ" value="นศ. วิทยาการคอมพิวเตอร์ ปี 1">
+                            </div>
+                            <button class="btn btn-primary" id="btn-print-cert"><i class="fa-solid fa-print"></i> พิมพ์ / ดาวน์โหลด PDF</button>
+                        </div>
+
+                        <!-- Beautiful Certificate Template Container -->
+                        <div class="certificate-wrapper" id="certificate-print-area">
+                            <div class="cert-border-outer">
+                                <div class="cert-border-inner">
+                                    <!-- Decorative corners -->
+                                    <div class="corner top-left"></div>
+                                    <div class="corner top-right"></div>
+                                    <div class="corner bottom-left"></div>
+                                    <div class="corner bottom-right"></div>
+
+                                    <div class="cert-body">
+                                        <div class="cert-logo">
+                                            <i class="fa-solid fa-terminal"></i>
+                                            <span>PyLearn Academy</span>
+                                        </div>
+                                        
+                                        <div class="cert-title">เกียรติบัตรฉบับนี้มอบให้ไว้เพื่อแสดงว่า</div>
+                                        
+                                        <div class="cert-name" id="cert-display-name">นศ. วิทยาการคอมพิวเตอร์ ปี 1</div>
+                                        
+                                        <div class="cert-text">
+                                            ได้ผ่านการศึกษาและผ่านเกณฑ์การวัดผลสัมฤทธิ์รายวิชา<br>
+                                            <span class="course-title-cert">การเขียนโปรแกรมคอมพิวเตอร์เบื้องต้น (Introduction to Computer Programming)</span><br>
+                                            ครอบคลุมเนื้อหา โครงสร้างควบคุม, โครงสร้างข้อมูลพื้นฐาน, การใช้ฟังก์ชัน และการจัดการข้อผิดพลาดระดับสูง
+                                        </div>
+
+                                        <div class="cert-details">
+                                            <div class="cert-col">
+                                                <span class="detail-label">ให้ไว้ ณ วันที่</span>
+                                                <span class="detail-val" id="cert-date-string">13 มิถุนายน 2569</span>
+                                            </div>
+                                            <div class="cert-col seal-col">
+                                                <div class="cert-seal">
+                                                    <i class="fa-solid fa-award"></i>
+                                                    <span>VERIFIED</span>
+                                                </div>
+                                            </div>
+                                            <div class="cert-col">
+                                                <span class="detail-label">ผู้รับรองระบบการศึกษา</span>
+                                                <span class="detail-val signature">PyLearn Academic Board</span>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </section>
+            </main>
+        </div>
+    </div>
+
+    <!-- Modals or Popups (Notification, hints, etc.) -->
+    <div id="hint-modal" class="modal hidden">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3>คำใบ้ช่วยเหลือ</h3>
+                <span class="close-modal-btn">&times;</span>
+            </div>
+            <div class="modal-body" id="hint-modal-body">
+                นี่คือส่วนคำใบ้...
+            </div>
+        </div>
+    </div>
+
+    <!-- Scripts -->
+    <script src="lessons.js"></script>
+    <script src="quizzes.js"></script>
+    <script src="app.js"></script>
+</body>
+</html>
